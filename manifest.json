@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Dashboard Analyzer",
+  "version": "1.0.0",
+  "description": "Analyze dashboards and data visualizations using AI",
+  
+  "permissions": [
+    "activeTab",
+    "storage",
+    "<all_urls>",
+    "https://api.anthropic.com/*"
+  ],
+  
+  "browser_action": {
+    "default_icon": {
+      "48": "icons/icon-48.png"
+    },
+    "default_title": "Analyze Dashboard",
+    "default_popup": "popup/popup.html"
+  },
+  
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  
+  "background": {
+    "scripts": ["background.js"]
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  
+  "web_accessible_resources": [
+    "sidebar/sidebar.html"
+  ]
+}

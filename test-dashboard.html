@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Dashboard - Sales Performance</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      color: #333;
+      margin-bottom: 24px;
+    }
+    
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .metric-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .metric-value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #333;
+      margin: 8px 0;
+    }
+    
+    .metric-label {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .metric-change {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    
+    .metric-change.positive {
+      color: #22c55e;
+    }
+    
+    .metric-change.negative {
+      color: #ef4444;
+    }
+    
+    .chart-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .chart-card {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .chart-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+    }
+    
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      height: 200px;
+      gap: 12px;
+    }
+    
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #4A90E2 0%, #357ABD 100%);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 8px;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      position: relative;
+    }
+    
+    .bar-label {
+      position: absolute;
+      bottom: -24px;
+      font-size: 11px;
+      color: #666;
+    }
+    
+    .pie-chart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+    }
+    
+    .pie-placeholder {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #4A90E2 0deg 144deg,
+        #E94B3C 144deg 252deg,
+        #F6BE00 252deg 324deg,
+        #00A870 324deg 360deg
+      );
+    }
+    
+    .legend {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+    
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+    
+    .table-card {
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 2px solid #e0e0e0;
+      font-size: 12px;
+      color: #666;
+      font-weight: 600;
+    }
+    
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .status-badge.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-badge.warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-badge.danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h1>Q4 2024 Sales Performance Dashboard</h1>
+    
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Revenue</div>
+        <div class="metric-value">$2.4M</div>
+        <div class="metric-change positive">↑ 23% vs Q3</div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-label">New Customers</div>
+        <div class="metric-value">342</div>
+        <div class="metric-change positive">↑ 15% vs Q3</div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-label">Avg Deal Size</div>
+        <div class="metric-value">$7.2K</div>
+        <div class="metric-change negative">↓ 5% vs Q3</div>
+      </div>
+      
+      <div class="metric-card">
+        <div class="metric-label">Win Rate</div>
+        <div class="metric-value">68%</div>
+        <div class="metric-change positive">↑ 3% vs Q3</div>
+      </div>
+    </div>
+    
+    <div class="chart-row">
+      <div class="chart-card">
+        <div class="chart-title">Monthly Revenue Trend</div>
+        <div class="bar-chart">
+          <div class="bar" style="height: 60%;">
+            $720K
+            <span class="bar-label">Oct</span>
+          </div>
+          <div class="bar" style="height: 75%;">
+            $850K
+            <span class="bar-label">Nov</span>
+          </div>
+          <div class="bar" style="height: 85%;">
+            $830K
+            <span class="bar-label">Dec</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-card">
+        <div class="chart-title">Revenue by Region</div>
+        <div class="pie-chart">
+          <div class="pie-placeholder"></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4A90E2;"></div>
+            North America (40%)
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #E94B3C;"></div>
+            Europe (30%)
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #F6BE00;"></div>
+            Asia Pacific (20%)
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #00A870;"></div>
+            Other (10%)
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="table-card">
+      <div class="chart-title">Top Sales Representatives</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Rep Name</th>
+            <th>Revenue</th>
+            <th>Deals Closed</th>
+            <th>Win Rate</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sarah Johnson</td>
+            <td>$485,000</td>
+            <td>28</td>
+            <td>75%</td>
+            <td><span class="status-badge success">Above Target</span></td>
+          </tr>
+          <tr>
+            <td>Michael Chen</td>
+            <td>$420,000</td>
+            <td>32</td>
+            <td>71%</td>
+            <td><span class="status-badge success">Above Target</span></td>
+          </tr>
+          <tr>
+            <td>Emily Rodriguez</td>
+            <td>$385,000</td>
+            <td>25</td>
+            <td>68%</td>
+            <td><span class="status-badge warning">On Target</span></td>
+          </tr>
+          <tr>
+            <td>David Kim</td>
+            <td>$340,000</td>
+            <td>21</td>
+            <td>62%</td>
+            <td><span class="status-badge warning">On Target</span></td>
+          </tr>
+          <tr>
+            <td>Jessica Brown</td>
+            <td>$280,000</td>
+            <td>18</td>
+            <td>58%</td>
+            <td><span class="status-badge danger">Below Target</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
